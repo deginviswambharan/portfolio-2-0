@@ -199,7 +199,7 @@ function App() {
               <p><strong>AI-assisted</strong><span>Visual Production &amp; Motion</span></p>
               <p><strong>India</strong><span>Based in Bengaluru</span></p>
             </div>
-            <a className="cv-link" href="https://framerusercontent.com/assets/yyapIBU2hrdltc0Jvvrsbz9Y2WE.pdf" target="_blank" rel="noreferrer">Download CV <span>↘</span></a>
+            <a className="cv-link" href="./Degin-MV-CV.pdf" download>Download CV <span>↘</span></a>
             <p className="cv-meta">PDF · Updated 2026</p>
           </motion.div>
         </section>
