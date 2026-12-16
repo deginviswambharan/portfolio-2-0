@@ -181,7 +181,7 @@ function App() {
       <main id="top">
         <section className="hero shell">
           <motion.div {...reveal}>
-            <p className="eyebrow">Graphic designer · Art director · AI creative</p>
+            <p className="eyebrow">Graphic Designer</p>
             <h1>Clear ideas.<br />Beautifully made.</h1>
             <p className="hero-copy">I turn campaign ideas into clear, polished visual systems across brand, digital, motion and AI-assisted production.</p>
           </motion.div>
