@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { projects } from './projects'
 
@@ -11,27 +11,27 @@ const reveal = {
 
 const testimonials = [
   {
-    quote: 'Degin is a talented graphic designer and is always eager to learn and grow. His creative spark is evident in everything he produces, and his designs are consistently eye-catching and impactful.',
+    quote: 'Always curious and eager to learn. Degin brings a real creative spark to everything he makes.',
     name: 'Sreejith Ravi',
     role: 'Founder, Krayon Story',
   },
   {
-    quote: 'Degin is an exceptionally talented graphic designer whose creativity and attention to detail have consistently exceeded expectations. During our time working together, he demonstrated a knack for transforming complex ideas into visually engaging designs that effectively communicated our brand’s story. Whether it was creating compelling marketing collaterals or crafting unique social media visuals, Degin consistently delivered high-quality work under tight deadlines. His ability to collaborate across teams and adapt to feedback made him an invaluable member of our projects. I wholeheartedly recommend Degin to any organization looking for a creative professional who delivers both artistic brilliance and strategic impact.',
+    quote: 'He takes messy ideas and turns them into sharp visuals, even on tight deadlines. Easy to work with and always open to feedback.',
     name: 'Kaajal Kooyana',
     role: 'Marketing · Growth',
   },
   {
-    quote: 'Degin brings strong creative instinct and a good understanding of branding to his work, with experience across campaign design, digital creatives and end-to-end creative execution. What I particularly value is his ability to take a brief and shape it into something that works visually. He contributes to the thinking, brings creative problem-solving to the table, and is open to conversations, feedback and iterations throughout the process. He’s also embraced AI-assisted design workflows, including AI-generated mood-shots, using them to explore ideas while keeping brand quality and consistency in focus. A talented, collaborative creative person and a great person to work with!',
+    quote: 'Give Degin a rough brief and he shapes it into something that actually works. He uses AI moodshots well without losing the brand feel.',
     name: 'Avni Mooljee',
     role: 'Cluster Merchandising Manager (North India), Tanishq',
   },
   {
-    quote: 'I had the pleasure of working with Degin at Emversity, where he worked as a Graphic Designer. He managed and executed a wide range of creatives for our social media channels, and was consistently great at what he did. He had a strong eye for design, understood briefs well, and was dependable when it came to bringing ideas to life. But what stood out to me even more than his work was the person he is. Degin is genuinely kind, helpful, and one of those people who makes a workplace better simply by being around. He is someone I could always count on, both professionally and personally. I would highly recommend Degin to any team looking for a talented designer who is not only good at his craft, but also genuinely good at heart.',
+    quote: 'Dependable on every social brief, and just a genuinely kind person to have around. Workdays felt lighter with him on the team.',
     name: 'Vaishnavi Varrier',
     role: 'Certified Digital Marketer',
   },
   {
-    quote: 'I am very happy to recommend Degin, a highly professional and experienced graphic designer I’ve had the opportunity to work with across teams. He brings strong creative problem-solving, end-to-end creative execution, and a solid understanding of branding, with a focus on campaign design, digital creatives, and maintaining brand quality and consistency. I particularly appreciate his openness to exploring AI-powered design approaches and creating AI-generated visual concepts and moodshots. He is also always curious to learn and expand his knowledge beyond graphic design, especially in UX/UI and Figma, which reflects his strong growth mindset and adaptability.',
+    quote: 'Thoughtful with brand work and always curious, whether he is testing AI concepts or picking up Figma on the side.',
     name: 'Meera K',
     role: 'Manager, UX/UI Designer at Titan',
   },
@@ -39,8 +39,8 @@ const testimonials = [
 
 const capabilities = [
   { number: '01', title: 'Art Direction', items: ['Creative Direction', 'Campaign Concepts', 'Visual Systems'] },
-  { number: '02', title: 'Brand & Campaign', items: ['Identity', 'Campaigns', 'Digital', 'OOH'] },
-  { number: '03', title: 'AI Visual Production', items: ['Moodshots', 'Product Visuals', 'Generative Imagery', 'AI Video'] },
+  { number: '02', title: 'Brand & Print', items: ['Identity', 'Packaging', 'Digital', 'Print'] },
+  { number: '03', title: 'AI Visual Production', items: ['Moodshots', 'Product Visuals', 'AI Imagery', 'AI Video'] },
   { number: '04', title: 'Motion & Content', items: ['Motion Graphics', 'Editing', 'Campaign Films', 'Social'] },
 ]
 
@@ -58,8 +58,16 @@ function TestimonialSlider() {
   const testimonial = testimonials[active]
 
   return (
-    <div className="testimonial-slider" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-      <div className="testimonial-viewport">
+    <div
+      className="testimonial-slider"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false)
+      }}
+    >
+      <div className="testimonial-viewport" aria-live="polite">
         <AnimatePresence mode="wait">
           <motion.blockquote
             className="testimonial-card"
@@ -80,17 +88,17 @@ function TestimonialSlider() {
           >
             <span className="quote-mark" aria-hidden="true">“</span>
             <p>{testimonial.quote}</p>
-            <footer>
+            <div className="testimonial-author">
               <span className="testimonial-avatar" aria-hidden="true">{testimonial.name.split(' ').map((part) => part[0]).join('').slice(0, 2)}</span>
               <cite><strong>{testimonial.name}</strong><span>{testimonial.role}</span></cite>
-            </footer>
+            </div>
           </motion.blockquote>
         </AnimatePresence>
       </div>
       <div className="testimonial-controls">
         <button type="button" onClick={() => move(-1)} aria-label="Previous testimonial">←</button>
         <div className="testimonial-dots" aria-label="Choose testimonial">
-          {testimonials.map((item, index) => <button type="button" key={item.name} className={index === active ? 'active' : ''} onClick={() => setActive(index)} aria-label={`Show testimonial from ${item.name}`} />)}
+          {testimonials.map((item, index) => <button type="button" key={item.name} className={index === active ? 'active' : ''} aria-pressed={index === active} onClick={() => setActive(index)} aria-label={`Show testimonial from ${item.name}`} />)}
         </div>
         <button type="button" onClick={() => move(1)} aria-label="Next testimonial">→</button>
       </div>
@@ -98,50 +106,66 @@ function TestimonialSlider() {
   )
 }
 
-function WorkGallery() {
-  const [expanded, setExpanded] = useState(false)
+function WorkGallery({ expanded, onToggle }: { expanded: boolean; onToggle: () => void }) {
   const visibleProjects = expanded ? projects : projects.slice(0, 6)
 
   return (
     <div className="work-gallery-wrap shell">
       <div className="work-gallery">
-        {visibleProjects.map((project, index) => (
-          <motion.article
-            className="work-card"
-            key={project.title}
-            initial={{ opacity: 0, y: 90, rotate: index % 2 ? 2 : -2 }}
-            whileInView={{ opacity: 1, y: 0, rotate: 0 }}
-            viewport={{ once: true, amount: 0.18 }}
-            transition={{ duration: 0.85, delay: 0.04, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <motion.a
-              className="work-card-link"
-              href={project.href || undefined}
-              target={project.href ? '_blank' : undefined}
-              rel={project.href ? 'noreferrer' : undefined}
-              whileHover={{ y: -10, rotateX: 1.5, rotateY: index % 2 ? -1.5 : 1.5 }}
-              transition={{ type: 'spring', stiffness: 180, damping: 22 }}
-            >
+        {visibleProjects.map((project, index) => {
+          const cardContent = (
+            <>
               <div className="work-media">
-                {project.video ? <video src={project.video} poster={project.image} muted loop autoPlay playsInline aria-label={project.alt} /> : <img src={project.image} alt={project.alt} loading="lazy" />}
+                {project.video
+                  ? <video src={project.video} poster={project.image} muted loop autoPlay playsInline aria-label={project.alt} />
+                  : <img src={project.image} alt={project.alt} loading="lazy" style={project.imagePosition ? { objectPosition: project.imagePosition } : undefined} />}
                 <span className="work-index">{String(index + 1).padStart(2, '0')}</span>
-                <span className="work-open" aria-hidden="true">↗</span>
+                {project.href && <span className="work-open" aria-hidden="true">↗</span>}
               </div>
               <div className="work-meta">
                 <div>
-                  <p>{project.eyebrow}</p>
+                  <p className="work-eyebrow">{project.eyebrow}</p>
                   <h3>{project.title}</h3>
+                  <p className="work-description">{project.description}</p>
                 </div>
                 <span>{project.year}</span>
               </div>
-            </motion.a>
-          </motion.article>
-        ))}
+            </>
+          )
+
+          return (
+            <motion.article
+              className="work-card"
+              key={project.title}
+              initial={{ opacity: 0, y: 90, rotate: index % 2 ? 2 : -2 }}
+              whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+              viewport={{ once: true, amount: 0.18 }}
+              transition={{ duration: 0.85, delay: 0.04, ease: [0.16, 1, 0.3, 1] }}
+            >
+              {project.href ? (
+                <motion.a
+                  className="work-card-link"
+                  href={project.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  whileHover={{ y: -10, rotateX: 1.5, rotateY: index % 2 ? -1.5 : 1.5 }}
+                  transition={{ type: 'spring', stiffness: 180, damping: 22 }}
+                >
+                  {cardContent}
+                </motion.a>
+              ) : (
+                <div className="work-card-link work-card-static">
+                  {cardContent}
+                </div>
+              )}
+            </motion.article>
+          )
+        })}
       </div>
       <motion.button
         className="more-work"
         type="button"
-        onClick={() => setExpanded((current) => !current)}
+        onClick={onToggle}
         aria-expanded={expanded}
         whileHover={{ scale: 1.03 }}
         whileTap={{ scale: 0.98 }}
@@ -154,6 +178,7 @@ function WorkGallery() {
 }
 
 function App() {
+  const [expandedWork, setExpandedWork] = useState(false)
   const [darkMode, setDarkMode] = useState(() => {
     const saved = window.localStorage.getItem('portfolio-theme')
     return saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
@@ -165,7 +190,7 @@ function App() {
   }, [darkMode])
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <header className="nav">
         <a href="#top" className="wordmark" aria-label="Degin Viswambharan home">Degin.</a>
         <nav aria-label="Primary navigation">
@@ -183,7 +208,7 @@ function App() {
           <motion.div {...reveal}>
             <p className="eyebrow">Graphic Designer</p>
             <h1>Design, motion,<br />&amp; little experiments.</h1>
-            <p className="hero-copy">I work on brand campaigns and digital creatives, plus motion graphics and AI visuals.</p>
+            <p className="hero-copy">A mix of brand work, print, motion, and AI visual studies.</p>
           </motion.div>
           <div className="hero-note"><span>Bengaluru, India</span></div>
         </section>
@@ -191,13 +216,13 @@ function App() {
         <section id="about" className="about shell">
           <motion.div className="about-content" {...reveal}>
             <p className="eyebrow">About</p>
-            <h2>Five years in<br />graphic design.</h2>
-            <p className="about-intro">I've been a graphic designer for over five years, working on brand identities, print, digital creatives, and motion. Most projects start with an idea and stay with me through the final artwork.<br /><br />I also use AI tools to test visual concepts early and build campaign assets while keeping the brand consistent.</p>
+            <h2>A designer who likes<br />keeping things simple.</h2>
+            <p className="about-intro">After five years across brand identity, print, and motion, I still enjoy taking a quiet idea and shaping it until it feels right. AI image and video tools are just another way to try directions early.</p>
             <div className="about-facts">
-              <p><strong>5+</strong><span>Years of experience</span></p>
-              <p><strong>Brand</strong><span>Campaign &amp; Digital Design</span></p>
-              <p><strong>AI-assisted</strong><span>Visual Production &amp; Motion</span></p>
-              <p><strong>India</strong><span>Based in Bengaluru</span></p>
+              <p><strong>5+</strong><span>Years in design</span></p>
+              <p><strong>Brand</strong><span>Identity, print &amp; digital</span></p>
+              <p><strong>Motion &amp; AI</strong><span>Campaign films &amp; visual studies</span></p>
+              <p><strong>Tools</strong><span>Traditional design &amp; AI workflows</span></p>
             </div>
             <a className="cv-link" href="./Degin-MV-CV.pdf" download>Download CV <span>↘</span></a>
             <p className="cv-meta">PDF · Updated 2026</p>
@@ -225,30 +250,34 @@ function App() {
           <motion.div {...reveal}>
             <p className="eyebrow">Experience</p>
             <h2 id="experience-title">Teams I've<br />worked with.</h2>
-            <p className="experience-intro">I've worked in agencies as well as in-house brand and business teams, mostly on consumer campaigns and performance marketing.</p>
+            <p className="experience-intro">From fast agency sprints to steady in-house brand teams, most of the work ends up in everyday consumer spaces.</p>
             <div className="experience-list">
-              <div><strong>Agency</strong><span>Multi-brand campaigns and fast turnarounds</span></div>
-              <div><strong>B2C</strong><span>Consumer campaigns and digital creatives</span></div>
-              <div><strong>B2B / B2B2C</strong><span>Design for business and partner teams</span></div>
-              <div><strong>Brand teams</strong><span>Campaign work and brand consistency</span></div>
+              <div><strong>Agency</strong><span>Quick turnarounds across different brands</span></div>
+              <div><strong>B2C</strong><span>Consumer visuals and social creatives</span></div>
+              <div><strong>B2B / B2B2C</strong><span>Business and partner communication</span></div>
+              <div><strong>Brand teams</strong><span>Long-term work for an established brand</span></div>
             </div>
           </motion.div>
         </section>
 
         <section id="work" className="work">
           <motion.div className="section-heading shell" {...reveal}>
-            <p className="eyebrow">Selected work · 6 projects</p>
+            <p className="eyebrow">{expandedWork ? `All work · ${projects.length} projects` : 'Selected work · 6 projects'}</p>
             <h2>Things I made.<br />Ideas I played with.</h2>
-            <p className="section-copy">Six recent projects from my campaign and AI work.</p>
+            <p className="section-copy">
+              {expandedWork
+                ? `All ${projects.length} projects across brand, campaign, motion, and AI work.`
+                : 'Six recent projects from my campaign and AI work.'}
+            </p>
           </motion.div>
-          <WorkGallery />
+          <WorkGallery expanded={expandedWork} onToggle={() => setExpandedWork((current) => !current)} />
         </section>
 
         <section className="testimonials" aria-labelledby="testimonials-title">
           <div className="shell">
             <motion.div className="testimonials-heading" {...reveal}>
               <p className="eyebrow">Testimonials</p>
-              <h2 id="testimonials-title">Kind words from people<br />I’ve worked with.</h2>
+              <h2 id="testimonials-title">Kind words from people<br />I've worked with.</h2>
             </motion.div>
             <TestimonialSlider />
           </div>
@@ -258,7 +287,7 @@ function App() {
           <motion.div {...reveal}>
             <p className="eyebrow">Let's connect</p>
             <h2>Have a project?<br />Get in touch.</h2>
-            <p className="contact-copy">Open to design projects, brand campaigns, and collaborations.</p>
+            <p className="contact-copy">Open to design work, brand campaigns, or creative collaborations.</p>
             <div className="contact-links">
               <a href="mailto:deginviswambharan@gmail.com">deginviswambharan@gmail.com</a>
               <a href="tel:+917090272487">+91 70902 72487</a>
@@ -269,7 +298,7 @@ function App() {
         </section>
       </main>
       <footer className="shell"><span>© 2026 Degin Viswambharan</span><span>Bengaluru, India</span></footer>
-    </>
+    </MotionConfig>
   )
 }
 
