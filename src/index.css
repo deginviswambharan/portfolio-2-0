@@ -37,8 +37,7 @@ h1, h2, h3 { font-family: 'Montserrat', sans-serif; letter-spacing: -.045em; }
 .cv-link:hover { text-decoration: underline; }
 .cv-link span { margin-left: 4px; }
 .cv-meta { margin: 8px 0 0; color: #86868b; font-size: 14px; }
-.capabilities { padding-block: 76px 88px; overflow: hidden; border-top: 1px solid #d2d2d7; }
-.capabilities-heading { margin-bottom: 56px; }
+.capabilities { padding-block: 0 88px; overflow: hidden; }
 .capability-strips { border-top: 1px solid #d2d2d7; }
 .capability-strip { overflow: hidden; border-bottom: 1px solid #d2d2d7; }
 .capability-track { width: max-content; display: flex; animation: capability-marquee 28s linear infinite; will-change: transform; }
@@ -126,11 +125,9 @@ footer { display: flex; justify-content: space-between; padding-block: 24px; col
 [data-theme='dark'] .capability-item { color: #a1a1a6; }
 [data-theme='dark'] .section-heading h2,
 [data-theme='dark'] .about h2,
-[data-theme='dark'] .capabilities h2,
 [data-theme='dark'] .experience h2,
 [data-theme='dark'] .contact h2 { color: #f5f5f7; }
 [data-theme='dark'] .about,
-[data-theme='dark'] .capabilities,
 [data-theme='dark'] .experience,
 [data-theme='dark'] footer { border-color: #38383a; }
 [data-theme='dark'] .capability-strips,
@@ -171,8 +168,7 @@ footer { display: flex; justify-content: space-between; padding-block: 24px; col
   .about-facts { margin-top: 28px; gap: 12px; }
   .about-facts p { align-items: flex-start; font-size: 15px; }
   .cv-link { margin-top: 32px; }
-  .capabilities { padding-block: 52px 64px; }
-  .capabilities-heading { margin-bottom: 38px; }
+  .capabilities { padding-block: 0 64px; }
   .capability-set { gap: 26px; padding-block: 17px; padding-right: 26px; }
   .capability-title { gap: 10px; font-size: 25px; }
   .capability-item { gap: 26px; font-size: 18px; }

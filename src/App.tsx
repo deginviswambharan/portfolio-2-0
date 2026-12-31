@@ -204,10 +204,7 @@ function App() {
           </motion.div>
         </section>
 
-        <section className="capabilities" aria-labelledby="capabilities-title">
-          <motion.div className="capabilities-heading shell" {...reveal}>
-            <p id="capabilities-title" className="eyebrow">Capabilities</p>
-          </motion.div>
+        <section className="capabilities" aria-label="Capabilities">
           <div className="capability-strips">
             {capabilities.map((capability, index) => (
               <div className="capability-strip" key={capability.number}>
