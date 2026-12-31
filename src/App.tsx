@@ -182,8 +182,8 @@ function App() {
         <section className="hero shell">
           <motion.div {...reveal}>
             <p className="eyebrow">Graphic Designer</p>
-            <h1>Clear ideas.<br />Beautifully made.</h1>
-            <p className="hero-copy">I turn campaign ideas into clear, polished visual systems across brand, digital, motion and AI-assisted production.</p>
+            <h1>Visual work for<br />brands &amp; campaigns.</h1>
+            <p className="hero-copy">I work on brand campaigns and digital creatives, plus motion graphics and AI visuals.</p>
           </motion.div>
           <div className="hero-note"><span>Bengaluru, India</span></div>
         </section>
@@ -191,8 +191,8 @@ function App() {
         <section id="about" className="about shell">
           <motion.div className="about-content" {...reveal}>
             <p className="eyebrow">About</p>
-            <h2>Design with purpose.<br />Craft without noise.</h2>
-            <p className="about-intro">I’m a graphic designer with 5+ years of experience in brand identity, creative campaigns, digital design and motion graphics. My work combines visual storytelling, creative problem-solving and AI-powered design workflows to create impactful, brand-consistent experiences across digital and print.<br /><br />From concept development to final execution, I bring together design, technology and creative experimentation.</p>
+            <h2>Five years in<br />graphic design.</h2>
+            <p className="about-intro">I've been a graphic designer for over five years, working on brand identities, print, digital creatives, and motion. Most projects start with an idea and stay with me through the final artwork.<br /><br />I also use AI tools to test visual concepts early and build campaign assets while keeping the brand consistent.</p>
             <div className="about-facts">
               <p><strong>5+</strong><span>Years of experience</span></p>
               <p><strong>Brand</strong><span>Campaign &amp; Digital Design</span></p>
@@ -207,7 +207,7 @@ function App() {
         <section className="capabilities" aria-labelledby="capabilities-title">
           <motion.div className="capabilities-heading shell" {...reveal}>
             <p className="eyebrow">Capabilities</p>
-            <h2 id="capabilities-title">Creative direction through<br />production and motion.</h2>
+            <h2 id="capabilities-title">What I<br />work on.</h2>
           </motion.div>
           <div className="capability-strips">
             {capabilities.map((capability, index) => (
@@ -228,13 +228,13 @@ function App() {
         <section className="experience shell" aria-labelledby="experience-title">
           <motion.div {...reveal}>
             <p className="eyebrow">Experience</p>
-            <h2 id="experience-title">Experience across brands,<br />agencies and growing businesses.</h2>
-            <p className="experience-intro">I’ve worked across agency, in-house and business teams, creating visual communication for consumer campaigns, digital platforms and performance marketing.</p>
+            <h2 id="experience-title">Teams I've<br />worked with.</h2>
+            <p className="experience-intro">I've worked in agencies as well as in-house brand and business teams, mostly on consumer campaigns and performance marketing.</p>
             <div className="experience-list">
-              <div><strong>Agency</strong><span>Multi-brand campaigns &amp; fast-paced creative</span></div>
-              <div><strong>B2C</strong><span>Consumer campaigns &amp; digital communication</span></div>
-              <div><strong>B2B / B2B2C</strong><span>Business &amp; partner-focused design</span></div>
-              <div><strong>Brand teams</strong><span>Campaign systems &amp; brand consistency</span></div>
+              <div><strong>Agency</strong><span>Multi-brand campaigns and fast turnarounds</span></div>
+              <div><strong>B2C</strong><span>Consumer campaigns and digital creatives</span></div>
+              <div><strong>B2B / B2B2C</strong><span>Design for business and partner teams</span></div>
+              <div><strong>Brand teams</strong><span>Campaign work and brand consistency</span></div>
             </div>
           </motion.div>
         </section>
@@ -243,7 +243,7 @@ function App() {
           <motion.div className="section-heading shell" {...reveal}>
             <p className="eyebrow">Selected work · 6 projects</p>
             <h2 className="playful-heading">Things I made.<br />Ideas I played with.</h2>
-            <p className="section-copy">Six selected projects spanning campaign design, art direction, motion and AI-assisted visual production.</p>
+            <p className="section-copy">Six recent projects from my campaign and AI work.</p>
           </motion.div>
           <WorkGallery />
         </section>
@@ -260,9 +260,9 @@ function App() {
 
         <section id="contact" className="contact shell">
           <motion.div {...reveal}>
-            <p className="eyebrow">Let’s connect</p>
-            <h2>Have an idea?<br />Let’s make it visible.</h2>
-            <p className="contact-copy">Open to thoughtful design projects, ambitious campaigns and creative collaborations.</p>
+            <p className="eyebrow">Let's connect</p>
+            <h2>Have a project?<br />Get in touch.</h2>
+            <p className="contact-copy">Open to design projects, brand campaigns, and collaborations.</p>
             <div className="contact-links">
               <a href="mailto:deginviswambharan@gmail.com">deginviswambharan@gmail.com</a>
               <a href="tel:+917090272487">+91 70902 72487</a>
