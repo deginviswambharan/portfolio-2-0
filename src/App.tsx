@@ -182,7 +182,7 @@ function App() {
         <section className="hero shell">
           <motion.div {...reveal}>
             <p className="eyebrow">Graphic Designer</p>
-            <h1>Visual work for<br />brands &amp; campaigns.</h1>
+            <h1>Design, motion,<br />&amp; little experiments.</h1>
             <p className="hero-copy">I work on brand campaigns and digital creatives, plus motion graphics and AI visuals.</p>
           </motion.div>
           <div className="hero-note"><span>Bengaluru, India</span></div>
