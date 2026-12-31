@@ -146,7 +146,7 @@ function WorkGallery() {
         whileHover={{ scale: 1.03 }}
         whileTap={{ scale: 0.98 }}
       >
-        <span>{expanded ? 'Show selected work' : 'View all 16 projects'}</span>
+        <span>{expanded ? 'Show selected work' : `View all ${projects.length} projects`}</span>
         <span className="more-work-icon" aria-hidden="true">{expanded ? '−' : '+'}</span>
       </motion.button>
     </div>

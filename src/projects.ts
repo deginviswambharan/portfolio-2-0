@@ -83,15 +83,6 @@ export const projects: Project[] = [
     href: 'https://deginviswambharan.framer.website/projects/custom-enamel-pins-collection',
   },
   {
-    title: 'Moody Shawarma Menu Wall',
-    eyebrow: 'Environmental Graphics · Print',
-    year: '2020',
-    description: 'A large-format restaurant menu designed as part of the interior experience.',
-    image: 'https://framerusercontent.com/images/o8LX81CP2Zb1dCSJhOrciBUmk8o.png?width=1122&height=1402',
-    alt: 'Moody Shawarma restaurant menu wall',
-    href: 'https://deginviswambharan.framer.website/projects/moody-shawarma-restaurant-menu-wall',
-  },
-  {
     title: 'Thamu Logo Creation',
     eyebrow: 'Logo Design · Brand Identity',
     year: '2022',
