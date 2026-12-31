@@ -238,7 +238,7 @@ function App() {
         <section id="work" className="work">
           <motion.div className="section-heading shell" {...reveal}>
             <p className="eyebrow">Selected work · 6 projects</p>
-            <h2 className="playful-heading">Things I made.<br />Ideas I played with.</h2>
+            <h2>Things I made.<br />Ideas I played with.</h2>
             <p className="section-copy">Six recent projects from my campaign and AI work.</p>
           </motion.div>
           <WorkGallery />
