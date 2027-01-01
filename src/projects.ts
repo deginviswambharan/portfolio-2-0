@@ -37,6 +37,7 @@ export const projects: Project[] = [
     description: 'Bilingual English-Tamil logo and identity for Nigazh.',
     image: 'https://framerusercontent.com/images/gVngNcPcUMlLpzVm8ZNUIwK2Wp0.jpg?width=1808&height=2400',
     alt: 'Nigazh brand identity',
+    href: 'https://www.behance.net/gallery/256959197/Nigazh',
   },
   {
     title: 'Layered Gold',
