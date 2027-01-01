@@ -1,6 +1,6 @@
-# Portfolio 2.0 — Beyond the Frame
+# Degin Viswambharan — Portfolio
 
-A cinematic editorial portfolio for Degin Viswambharan, built with React, TypeScript, Vite, Tailwind CSS, Motion and Three.js.
+Minimal responsive portfolio for Degin Viswambharan, built with React, TypeScript, Vite, and Motion.
 
 ## Local development
 
@@ -16,12 +16,10 @@ npm run build
 npm run preview
 ```
 
-The production output is generated in `dist/`. Vite uses a relative base path, so the output can be hosted from a GitHub Pages project subdirectory.
+Production assets are built into `dist/` using the `/portfolio-2-0/` base path configured in `vite.config.ts`.
 
-## GitHub Pages
+## Deployment
 
-Deployment has intentionally not been configured or run. When approved, either publish the `dist/` directory through a GitHub Actions workflow or use a dedicated `gh-pages` branch.
+Pushes to `main` automatically build and deploy `dist/` to GitHub Pages via `.github/workflows/deploy.yml`:
 
-## Content scope
-
-The first release contains six projects: Diamond Switch, Under 30K, Layered Gold, From Sketch to Luxury, The Last Listener and Festival of Diamonds. External project links and media reference the currently published Framer and Behance sources.
+https://deginviswambharan.github.io/portfolio-2-0/
